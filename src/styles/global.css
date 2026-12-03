@@ -95,13 +95,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ── Utility ── */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 /* ── Page fade in ── */
@@ -119,6 +122,7 @@ h1, h2, h3, h4, h5, h6 {
   src: url('/images/silver-south-script/silver-south-script.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -126,4 +130,35 @@ h1, h2, h3, h4, h5, h6 {
   src: url('/images/Boiling%20Bold/Boiling%20Bold.ttf') format('truetype');
   font-weight: bold;
   font-style: normal;
+  font-display: swap;
+}
+
+:where(a:any-link, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-raspberry);
+  outline-offset: 2px;
+}
+
+:where(.footer, .newsletter, .home-feature__hero, .home-brand-strip, .home-cta-banner, .contact-header, .checkout-header, .account-profile-header, .admin-head) :where(a:any-link, button, input):focus-visible {
+  outline-color: var(--color-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .btn,
+  .btn-split__label,
+  .btn-split__icon {
+    border-color: ButtonText;
+  }
 }

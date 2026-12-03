@@ -9,7 +9,11 @@
 
 .account-access {
   padding: var(--space-page-top) 0 var(--space-section);
-  background: var(--color-brown-deep);
+  background-color: var(--color-raspberry);
+  background-image:
+    linear-gradient(rgba(74, 16, 25, 0.18), rgba(74, 16, 25, 0.18)),
+    linear-gradient(to right, var(--color-raspberry) 50%, var(--color-dusty-pink) 0);
+  background-size: 100% 100%, var(--stripe-size) 100%;
 }
 
 .account-access__layout {
@@ -36,7 +40,7 @@
   width: min(100%, 34rem);
   justify-self: end;
   padding: clamp(1.5rem, 4vw, 3.5rem);
-  border: 1px solid var(--color-brown-mid);
+  border: 1px solid var(--color-berry-deep);
   background: var(--color-cream-dark);
 }
 
@@ -132,8 +136,8 @@
 
 .account-reset-timer--expired,
 .account-reset-timer--expired strong {
-  color: #842d25;
-  border-color: #c9978f;
+  color: #8F1D24;
+  border-color: #D49AA0;
 }
 
 .account-auth-form__submit,

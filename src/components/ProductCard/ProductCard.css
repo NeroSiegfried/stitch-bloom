@@ -36,7 +36,7 @@
 .product-card__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(44, 26, 14, 0.32);
+  background-color: rgba(74, 16, 25, 0.34);
   display: flex;
   align-items: center;
   justify-content: center;

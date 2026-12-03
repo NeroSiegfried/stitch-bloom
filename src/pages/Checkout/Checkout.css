@@ -32,8 +32,8 @@
 .payment-result__icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto var(--space-md); border: 1px solid currentColor; color: var(--color-terracotta); }
 .payment-result__icon svg { width: 28px; height: 28px; }
 .payment-result__card--success .payment-result__icon { color: var(--color-sage); }
-.payment-result__card--pending .payment-result__icon { color: #9b6411; }
-.payment-result__card--failed .payment-result__icon { color: #842d25; }
+.payment-result__card--pending .payment-result__icon { color: #8F5A0E; }
+.payment-result__card--failed .payment-result__icon { color: #8F1D24; }
 .payment-result h1 { margin: 8px 0; font-size: clamp(var(--size-3xl), 6vw, var(--size-5xl)); font-weight: 300; }
 .payment-result__card > p:not(.commerce-eyebrow):not(.payment-result__reference) { color: var(--color-text-muted); }
 .payment-result dl { width: min(400px, 100%); margin: var(--space-md) auto; border-block: 1px solid var(--color-border); padding-block: 10px; }

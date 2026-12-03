@@ -77,7 +77,7 @@ export const SITE_ASSET_SLOTS = [
     hint: 'The wordmark in the navigation bar. SVG or PNG with transparency.',
     kind: 'logo',
     group: 'Brand',
-    fallback: '/images/Logo.svg',
+    fallback: '/images/logo.svg',
   },
   {
     key: 'og-default',

@@ -140,7 +140,7 @@ export function sendAuthCode({ to, code, purpose, idempotencyKey }) {
     subject: copy.subject,
     idempotencyKey,
     text: `${copy.heading}\n\n${copy.intro}\n\n${code}\n\nThis code expires in 10 minutes. If you did not request it, you can ignore this email.`,
-    html: `<div style="font-family:Arial,sans-serif;color:#2f211b;line-height:1.6;max-width:520px;margin:auto"><p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">The Stitch Bloom</p><h1 style="font-size:26px;font-weight:400">${escapeHtml(copy.heading)}</h1><p>${escapeHtml(copy.intro)}</p><p style="font-size:32px;letter-spacing:.22em;font-weight:600">${safeCode}</p><p style="color:#6f625b">This code expires in 10 minutes. If you did not request it, you can ignore this email.</p></div>`,
+    html: `<div style="font-family:Arial,sans-serif;color:#4A1019;background:#FCF3DF;border-top:6px solid #B83243;padding:28px 24px;line-height:1.6;max-width:520px;margin:auto"><p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B83243;font-weight:600;margin:0 0 12px">The Stitch Bloom</p><h1 style="font-size:26px;font-weight:400;color:#6E1A26;margin:0 0 12px">${escapeHtml(copy.heading)}</h1><p style="margin:0 0 16px">${escapeHtml(copy.intro)}</p><p style="font-size:32px;letter-spacing:.22em;font-weight:600;color:#B83243;margin:0 0 18px">${safeCode}</p><p style="color:#7D4B54;margin:0">This code expires in 10 minutes. If you did not request it, you can ignore this email.</p></div>`,
   });
 }
 
@@ -151,6 +151,6 @@ export async function sendPasswordChanged({ to, resetUrl }) {
     to,
     subject: 'Your Stitch Bloom password was changed',
     text: `Your Stitch Bloom password was changed. If you did not make this change, act now and reset your password immediately:\n\n${resetUrl}`,
-    html: `<div style="font-family:Arial,sans-serif;color:#2f211b;line-height:1.6;max-width:520px;margin:auto"><p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase">The Stitch Bloom</p><h1 style="font-size:26px;font-weight:400">Password changed</h1><p>Your Stitch Bloom password was changed.</p><p><strong>If you did not make this change, act now.</strong> Reset your password immediately to secure your account.</p><p><a href="${safeResetUrl}" style="display:inline-block;padding:13px 20px;background:#2f211b;color:#fff;text-decoration:none">Reset my password</a></p></div>`,
+    html: `<div style="font-family:Arial,sans-serif;color:#4A1019;background:#FCF3DF;border-top:6px solid #B83243;padding:28px 24px;line-height:1.6;max-width:520px;margin:auto"><p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B83243;font-weight:600;margin:0 0 12px">The Stitch Bloom</p><h1 style="font-size:26px;font-weight:400;color:#6E1A26;margin:0 0 12px">Password changed</h1><p style="margin:0 0 12px">Your Stitch Bloom password was changed.</p><p style="margin:0 0 18px"><strong>If you did not make this change, act now.</strong> Reset your password immediately to secure your account.</p><p style="margin:0"><a href="${safeResetUrl}" style="display:inline-block;padding:13px 20px;background:#B83243;color:#FCF3DF;text-decoration:none">Reset my password</a></p></div>`,
   });
 }

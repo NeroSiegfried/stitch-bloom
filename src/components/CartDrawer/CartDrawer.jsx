@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { formatPrice } from '../../data/products';
@@ -14,12 +15,46 @@ export default function CartDrawer() {
   const savedDelivery = deliveryZone
     ? { label: deliveryLabelForZone(deliveryZone), fee: deliveryFeeForState(user.state) }
     : null;
+  const closeBtnRef = useRef(null);
+  const openerRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      wasOpenRef.current = true;
+      openerRef.current = document.activeElement;
+      document.body.style.overflow = 'hidden';
+
+      const frameId = requestAnimationFrame(() => {
+        closeBtnRef.current?.focus();
+      });
+
+      const onKey = (e) => {
+        if (e.key === 'Escape') setIsOpen(false);
+      };
+      window.addEventListener('keydown', onKey);
+
+      return () => {
+        cancelAnimationFrame(frameId);
+        document.body.style.overflow = '';
+        window.removeEventListener('keydown', onKey);
+      };
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      openerRef.current?.focus?.();
+      openerRef.current = null;
+    }
+  }, [isOpen, setIsOpen]);
 
   return (
     <>
       {/* Fixed overlay close button — exactly overlaps navbar cart cell */}
       {isOpen && (
         <button
+          ref={closeBtnRef}
+          type="button"
           className="cart-close-overlay"
           onClick={() => setIsOpen(false)}
           aria-label="Close bag"
@@ -41,6 +76,8 @@ export default function CartDrawer() {
         aria-label="Shopping bag"
         aria-modal="true"
         role="dialog"
+        inert={!isOpen}
+        aria-hidden={!isOpen}
       >
         {/* Header */}
         <div className="cart-drawer__head">
@@ -50,6 +87,7 @@ export default function CartDrawer() {
             {count > 0 && <span className="cart-drawer__count">{count}</span>}
           </div>
           <button
+            type="button"
             className="cart-drawer__close"
             onClick={() => setIsOpen(false)}
             aria-label="Close bag"
@@ -64,7 +102,7 @@ export default function CartDrawer() {
             <div className="cart-drawer__empty">
               <FiShoppingBag className="cart-drawer__empty-icon" aria-hidden="true" />
               <p className="cart-drawer__empty-text">Your bag is empty</p>
-              <button className="btn btn--secondary" onClick={() => setIsOpen(false)}>
+              <button type="button" className="btn btn--secondary" onClick={() => setIsOpen(false)}>
                 Continue Shopping
               </button>
             </div>
@@ -95,6 +133,7 @@ export default function CartDrawer() {
                       </div>
                       <div className="cart-item__qty-row">
                           <button
+                            type="button"
                             className="cart-item__qty-btn"
                             onClick={() => updateQty(item.cartKey || item.id, -1)}
                             aria-label="Decrease quantity"
@@ -103,6 +142,7 @@ export default function CartDrawer() {
                           </button>
                           <span className="cart-item__qty">{item.qty}</span>
                           <button
+                            type="button"
                             className="cart-item__qty-btn"
                             onClick={() => updateQty(item.cartKey || item.id, 1)}
                             aria-label="Increase quantity"
@@ -110,6 +150,7 @@ export default function CartDrawer() {
                             <FiPlus size={14} />
                           </button>
                           <button
+                            type="button"
                             className="cart-item__qty-btn cart-item__qty-btn--remove"
                             onClick={() => removeItem(item.cartKey || item.id)}
                             aria-label={`Remove ${item.name}`}
@@ -147,7 +188,7 @@ export default function CartDrawer() {
             <a href={buildOrderEmail()} className="cart-drawer__email-link" onClick={() => setIsOpen(false)}>
               Prefer to enquire by email?
             </a>
-            <button className="cart-drawer__clear" onClick={clearCart}>
+            <button type="button" className="cart-drawer__clear" onClick={clearCart}>
               Clear bag
             </button>
           </div>

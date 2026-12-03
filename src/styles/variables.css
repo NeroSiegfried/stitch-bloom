@@ -3,22 +3,40 @@
    ============================================================ */
 
 :root {
-  /* ── Colour Palette ── */
-  --color-cream:        #F7F2EA;
-  --color-cream-dark:   #EDE5D8;
-  --color-terracotta:   #C4714A;
-  --color-terracotta-light: #D4896A;
-  --color-brown-deep:   #2C1A0E;
-  --color-brown-mid:    #5C3D2A;
-  --color-brown-light:  #8B6550;
-  --color-brown-soft:   #D7C1AF;
-  --color-rose-dust:    #C9A89A;
-  --color-sage:         #7D8C72;
-  --color-white:        #FFFFFF;
-  --color-off-white:    #FAF8F5;
-  --color-text-primary: #2C1A0E;
-  --color-text-muted:   #7A6559;
-  --color-border:       #DDD3C7;
+  /* ── Colour Palette (The Stitch Bloom — Deep Raspberry, Dusty Pink & Warm Cream) ── */
+  --color-raspberry:        #B83243;  /* Core Deep Raspberry Red (5.32:1 on #FCF3DF) */
+  --color-dusty-pink:       #DD7185;  /* Core Dusty Pink */
+  --color-berry-deep:       #6E1A26;  /* Deep shaded raspberry-claret for dark bands & headings (10.35:1 with #FCF3DF) */
+  --color-berry-mid:        #8A2434;  /* Mid raspberry-claret for borders, labels & icons */
+  --color-berry-ink:        #4A1019;  /* Deep claret ink for crisp body text (13.79:1 on #FCF3DF) */
+  --color-rose-light:       #F2A7B5;  /* Softened dusty pink for eyebrows & italics on dark bands (5.97:1 on #6E1A26) */
+  --color-rose-soft:        #E9C7C8;  /* Soft blush for subtle footer legal copy on dark bands */
+
+  --color-cream:            #FCF3DF;  /* Core Warm Cream */
+  --color-cream-dark:       #F3E4C6;  /* Recessed warm cream surface */
+  --color-off-white:        #FEF9EE;  /* Lightest warm cream surface for inputs & sections */
+  --color-white:            #FFFFFF;
+
+  --color-text-primary:     var(--color-berry-ink);
+  --color-text-muted:       #7D4B54;  /* Muted rose-berry body text (6.33:1 on #FCF3DF, 6.65:1 on #FEF9EE) */
+  --color-border:           #DFC7B8;  /* Warm rose-cream hairline border */
+  --color-sage:             #4E6E52;  /* Semantic paid/success/customisable accent (distinct from brand red) */
+
+  /* Backward-compatible semantic aliases */
+  --color-terracotta:       var(--color-raspberry);
+  --color-terracotta-light: var(--color-dusty-pink);
+  --color-brown-deep:       var(--color-berry-deep);
+  --color-brown-mid:        var(--color-berry-mid);
+  --color-brown-light:      var(--color-rose-soft);
+  --color-brown-soft:       #E7C3C2;
+  --color-rose-dust:        var(--color-rose-light);
+
+  /* Brand signature vertical stripes (pure CSS hard-stop gradients) */
+  --stripe-size:            72px;
+  --bg-brand-stripes:       linear-gradient(to right, var(--color-raspberry) 50%, var(--color-dusty-pink) 0) 0 / var(--stripe-size);
+  --bg-brand-stripes-deep:  linear-gradient(to right, #6E1A26 50%, #862333 0) 0 / var(--stripe-size);
+  --bg-brand-stripes-ribbon: linear-gradient(to right, var(--color-raspberry) 50%, var(--color-dusty-pink) 0) 0 / 28px;
+  accent-color: var(--color-raspberry);
 
   /* ── Typography ── */
   --font-heading: 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Georgia', serif;
@@ -64,9 +82,9 @@
   --transition-slow:   500ms ease;
 
   /* ── Shadows ── */
-  --shadow-sm:  0 1px 4px rgba(44, 26, 14, 0.08);
-  --shadow-md:  0 4px 16px rgba(44, 26, 14, 0.10);
-  --shadow-lg:  0 12px 40px rgba(44, 26, 14, 0.14);
+  --shadow-sm:  0 1px 4px rgba(74, 16, 25, 0.08);
+  --shadow-md:  0 4px 16px rgba(74, 16, 25, 0.10);
+  --shadow-lg:  0 12px 40px rgba(74, 16, 25, 0.14);
 
   /* ── Border Radius ── */
   --radius-sm:  4px;

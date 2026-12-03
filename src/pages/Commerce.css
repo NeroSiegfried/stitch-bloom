@@ -17,9 +17,9 @@
 .commerce-field textarea, .admin-field textarea { min-height: 100px; resize: vertical; }
 .commerce-field input:focus, .commerce-field select:focus, .commerce-field textarea:focus, .admin-field input:focus, .admin-field select:focus, .admin-field textarea:focus { border-color: var(--color-terracotta); box-shadow: 0 0 0 1px var(--color-terracotta); }
 .commerce-alert { padding: 12px 14px; margin-bottom: var(--space-sm); font-size: var(--size-sm); border: 1px solid; }
-.commerce-alert--error { color: #842d25; border-color: #c9978f; background: #f8e9e5; }
-.commerce-alert--success { color: #38563c; border-color: #9fb3a0; background: #eaf1e9; }
-.commerce-alert--warning { color: #6d4b12; border-color: #c9a45f; background: #fbf2dd; }
+.commerce-alert--error { color: #8F1D24; border-color: #D49AA0; background: #FCEBEE; }
+.commerce-alert--success { color: #2E5936; border-color: #96B89B; background: #ECF5ED; }
+.commerce-alert--warning { color: #754B0E; border-color: #CFA65C; background: #FDF3DC; }
 .commerce-submit { width: 100%; margin-top: var(--space-xs); }
 .commerce-submit:disabled { opacity: .55; cursor: wait; }
 .commerce-form-note { margin-top: var(--space-sm); font-size: 11px; color: var(--color-text-muted); text-align: center; }
@@ -55,7 +55,7 @@
 .commerce-order__facts dl > div:last-child { padding-top: 8px; border-top: 1px solid var(--color-border); font-weight: 700; }
 .commerce-order__payment-note { display: flex; flex-wrap: wrap; gap: 5px var(--space-sm); padding-block: 10px; border-block: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
 .commerce-order__actions { display: flex; align-items: center; gap: var(--space-sm); padding-top: var(--space-sm); }
-.commerce-order__cancel { color: #842d25; font-size: var(--size-xs); text-decoration: underline; text-underline-offset: 3px; }
+.commerce-order__cancel { color: #8F1D24; font-size: var(--size-xs); text-decoration: underline; text-underline-offset: 3px; }
 .commerce-order__actions button:disabled { opacity: .55; cursor: wait; }
 .commerce-order__refund { padding-top: var(--space-sm); color: var(--color-text-muted); font-size: var(--size-xs); }
 .commerce-order__state-note { padding-top: var(--space-sm); color: var(--color-text-muted); font-size: var(--size-xs); line-height: 1.55; }

@@ -17,5 +17,5 @@ export default function SmartImage({ src, context, focalPoint, alt = '', style, 
   const framing = hasCrop
     ? cropStyle(asset.crops, context)
     : { objectFit: 'cover', objectPosition: focalPoint || 'center' };
-  return <img src={assetUrl(src)} alt={alt || asset?.alt || ''} style={{ ...framing, ...style }} {...rest} />;
+  return <img src={assetUrl(src)} alt={alt || asset?.alt || ''} decoding="async" style={{ ...framing, ...style }} {...rest} />;
 }

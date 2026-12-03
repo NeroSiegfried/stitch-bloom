@@ -5,14 +5,14 @@
 .cart-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(44, 26, 14, 0);
+  background-color: rgba(74, 16, 25, 0);
   z-index: 199;
   pointer-events: none;
   transition: background-color 0.35s ease;
 }
 
 .cart-backdrop--open {
-  background-color: rgba(44, 26, 14, 0.4);
+  background-color: rgba(74, 16, 25, 0.42);
   pointer-events: auto;
 }
 
@@ -346,5 +346,12 @@
   .cart-drawer {
     width: 100vw;
     border-left: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-backdrop,
+  .cart-drawer {
+    transition: none;
   }
 }

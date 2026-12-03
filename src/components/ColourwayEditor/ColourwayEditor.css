@@ -13,7 +13,7 @@
 .colourway__actions button:hover:not(:disabled) { background: var(--color-brown-deep); border-color: var(--color-brown-deep); color: var(--color-cream); }
 .colourway__actions button:disabled { opacity: .25; cursor: default; }
 .colourway__actions button:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 1px; }
-.colourway__remove:hover:not(:disabled) { background: #842d25 !important; border-color: #842d25 !important; }
+.colourway__remove:hover:not(:disabled) { background: #8F1D24 !important; border-color: #8F1D24 !important; }
 .colourways__add {
   align-self: flex-start;
   display: inline-flex; align-items: center; gap: 6px;

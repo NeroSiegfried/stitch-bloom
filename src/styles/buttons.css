@@ -82,12 +82,12 @@
 /* ── Light outline (on dark/coloured backgrounds, transparent) ── */
 .btn--light-outline {
   background-color: transparent;
-  color: rgba(247, 242, 234, 0.88);
-  border-color: rgba(247, 242, 234, 0.5);
+  color: rgba(252, 243, 223, 0.88);
+  border-color: rgba(252, 243, 223, 0.5);
 }
 
 .btn--light-outline:hover {
-  background-color: rgba(247, 242, 234, 0.12);
+  background-color: rgba(252, 243, 223, 0.12);
   border-color: var(--color-cream);
   color: var(--color-cream);
 }
@@ -193,7 +193,11 @@
   color: var(--color-cream);
 }
 
-/* ── Back variant — icon on left, no fill on hover, horizontal arrow ── */
+.btn-split:hover .btn-split__icon {
+  border-left-color: rgba(252, 243, 223, 0.35);
+}
+
+/* ── Back variant — icon on left, horizontal arrow ── */
 .btn-split--back .btn-split__icon {
   border-right: none;
   color: var(--color-brown-deep);
@@ -206,8 +210,13 @@
 
 .btn-split--back:hover .btn-split__label,
 .btn-split--back:hover .btn-split__icon {
-  background-color: transparent;
-  color: var(--color-brown-deep);
+  background-color: var(--color-brown-deep);
+  border-color: var(--color-brown-deep);
+  color: var(--color-cream);
+}
+
+.btn-split--back:hover .btn-split__label {
+  border-left-color: rgba(252, 243, 223, 0.35);
 }
 
 /* Arrow slides left (←): exit left, enter from right.
@@ -241,6 +250,10 @@
   color: var(--color-brown-deep);
 }
 
+.btn-split--light:hover .btn-split__icon {
+  border-left-color: rgba(74, 16, 25, 0.28);
+}
+
 /* ── Primary fill variant — terracotta label on light backgrounds ── */
 .btn-split--primary .btn-split__label {
   background-color: var(--color-terracotta);
@@ -262,7 +275,7 @@
 }
 
 .btn-split--primary:hover .btn-split__icon {
-  border-left-color: rgba(244, 241, 235, 0.35);
+  border-left-color: rgba(252, 243, 223, 0.35);
 }
 
 /* ── Primary-light variant — filled cream, for dark hero backgrounds ── */
@@ -282,5 +295,21 @@
   background-color: var(--color-brown-deep);
   border-color: var(--color-brown-deep);
   color: var(--color-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--ghost::after,
+  .btn-split__arrow {
+    transition: none;
+  }
+  .btn--ghost:hover::after,
+  .btn-split:hover .btn-split__arrow--1,
+  .btn-split--back:hover .btn-split__arrow--1 {
+    transform: none;
+  }
+  .btn-split__arrow--2,
+  .btn-split--back .btn-split__arrow--2 {
+    display: none;
+  }
 }
 

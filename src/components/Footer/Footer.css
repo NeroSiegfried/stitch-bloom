@@ -4,6 +4,10 @@
 
 .footer {
   background-color: var(--color-brown-deep);
+  background-image: linear-gradient(to right, var(--color-raspberry) 50%, var(--color-dusty-pink) 0);
+  background-size: 28px 6px;
+  background-repeat: repeat-x;
+  background-position: top left;
   color: var(--color-cream);
   padding-block: var(--space-2xl);
 }
@@ -110,7 +114,7 @@
 
 /* ── Bottom bar ── */
 .footer__bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-top: 1px solid rgba(252, 243, 223, 0.16);
   padding-top: var(--space-lg);
   display: flex;
   align-items: center;

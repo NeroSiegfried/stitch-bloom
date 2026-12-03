@@ -39,6 +39,7 @@ export default function Footer() {
               <li><Link to="/shop" className="footer__link">All Products</Link></li>
               <li><Link to="/shop#najma" className="footer__link">Najma Collection</Link></li>
               <li><Link to="/shop#gadget-sleeves" className="footer__link">Gadget Sleeves</Link></li>
+              <li><Link to="/shop#accessories" className="footer__link">Accessories</Link></li>
             </ul>
           </div>
 
@@ -79,8 +80,8 @@ export default function Footer() {
 
             <div className="footer__contact-item">
               <span className="footer__contact-label">Delivery</span>
-              <span className="footer__contact-value">Pre-made: 1 week</span>
-              <span className="footer__contact-value">Custom-made: 2 weeks</span>
+              <span className="footer__contact-value">Pre-made: {SITE_CONFIG.deliveryWindows.premade}</span>
+              <span className="footer__contact-value">Custom-made: {SITE_CONFIG.deliveryWindows.custom}</span>
             </div>
           </div>
         </div>

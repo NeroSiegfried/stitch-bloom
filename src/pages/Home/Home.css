@@ -18,6 +18,8 @@
   min-height: clamp(760px, 88svh, 940px);
   overflow: hidden;
   background-color: var(--color-brown-deep);
+  background-image: linear-gradient(to right, #6E1A26 50%, #862333 0);
+  background-size: var(--stripe-size) 100%;
 }
 
 .home-feature__stage {
@@ -45,8 +47,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(44, 26, 14, 0.58) 0%, rgba(44, 26, 14, 0.36) 24%, rgba(44, 26, 14, 0.16) 50%, rgba(44, 26, 14, 0.42) 100%),
-    rgba(93, 64, 55, 0.2);
+    linear-gradient(90deg, rgba(74, 16, 25, 0.56) 0%, rgba(74, 16, 25, 0.32) 24%, rgba(74, 16, 25, 0.14) 50%, rgba(74, 16, 25, 0.38) 100%),
+    rgba(110, 26, 38, 0.18);
 }
 
 .home-feature__content {
@@ -83,7 +85,7 @@
 .home-feature__support {
   font-size: var(--size-sm);
   line-height: 1.8;
-  color: rgba(247, 242, 235, 0.88);
+  color: rgba(252, 243, 223, 0.88);
 }
 
 .home-feature__body {
@@ -175,7 +177,7 @@
 
 .home-carousel-info__desc {
   font-size: var(--size-xs);
-  color: rgba(247, 242, 235, 0.78);
+  color: rgba(252, 243, 223, 0.78);
   line-height: 1.65;
   max-width: 36ch;
 }
@@ -185,7 +187,7 @@
   width: 50px;
   height: 50px;
   flex-shrink: 0;
-  border: 1px solid rgba(244, 241, 235, 0.6);
+  border: 1px solid rgba(252, 243, 223, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -272,7 +274,7 @@
 
 .home-cat-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 20px 50px rgba(22, 18, 14, 0.12);
+  box-shadow: 0 20px 50px rgba(74, 16, 25, 0.14);
 }
 
 .home-cat-card__clip {
@@ -307,7 +309,7 @@
   justify-content: flex-end;
   color: var(--color-brown-mid);
   background-color: var(--color-cream-dark);
-  border-top: 1px solid rgba(247, 242, 235, 0.14);
+  border-top: 1px solid rgba(252, 243, 223, 0.14);
   transition:
     height 0.32s cubic-bezier(0.25, 0, 0, 1),
     background-color 0.2s cubic-bezier(0.25, 0, 0, 1),
@@ -318,7 +320,7 @@
 .home-cat-card:hover .home-cat-card__text {
   height: 126px;
   background-color: var(--color-brown-deep);
-  border-color: rgba(247, 242, 235, 0.24);
+  border-color: rgba(252, 243, 223, 0.24);
   color: var(--color-cream);
 }
 
@@ -367,7 +369,7 @@
 }
 
 .home-cat-card:hover .home-cat-card__arrow {
-  background-color: rgba(247, 242, 235, 0.05);
+  background-color: rgba(252, 243, 223, 0.05);
 }
 
 .home-cat-card__arrow-icon {
@@ -453,6 +455,10 @@
 /* ── Brand story strip ── */
 .home-brand-strip {
   background-color: var(--color-brown-deep);
+  background-image: linear-gradient(to right, var(--color-raspberry) 50%, var(--color-dusty-pink) 0);
+  background-size: 28px 6px;
+  background-repeat: repeat-x;
+  background-position: top left;
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 480px;
@@ -601,6 +607,12 @@
 .home-cta-banner {
   position: relative;
   background-color: var(--color-brown-deep);
+  background-image:
+    linear-gradient(to right, var(--color-raspberry) 50%, var(--color-dusty-pink) 0),
+    linear-gradient(to right, #6E1A26 50%, #862333 0);
+  background-size: 28px 6px, var(--stripe-size) 100%;
+  background-repeat: repeat-x, repeat;
+  background-position: top left, top left;
   padding-block: var(--space-3xl);
   text-align: center;
   overflow: hidden;
@@ -614,7 +626,7 @@
   font-family: var(--font-heading);
   font-size: clamp(8rem, 18vw, 16rem);
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.04);
+  color: rgba(252, 243, 223, 0.06);
   pointer-events: none;
   user-select: none;
   letter-spacing: -0.04em;
@@ -772,28 +784,6 @@
     min-height: 126px;
   }
 
-
-.home-feature .dc__nav-btn {
-  border-color: rgba(247, 242, 235, 0.58);
-  background: rgba(44, 26, 14, 0.18);
-  color: var(--color-cream);
-  backdrop-filter: blur(10px);
-}
-
-.home-feature .dc__nav-btn:hover {
-  background: var(--color-cream);
-  color: var(--color-brown-deep);
-  border-color: var(--color-cream);
-}
-
-.home-feature .dc__dot {
-  border-color: rgba(247, 242, 235, 0.52);
-}
-
-.home-feature .dc__dot--active {
-  background: var(--color-cream);
-  border-color: var(--color-cream);
-}
   .home-categories__grid {
     grid-template-columns: 1fr;
   }

@@ -53,7 +53,7 @@
 .admin-order-state { color: var(--color-brown-deep) !important; }
 .admin-order-state--cancelled,
 .admin-order-state--payment_expired { color: var(--color-text-muted) !important; }
-.admin-order-state--paid_after_cancel_review { color: #9b6411 !important; }
+.admin-order-state--paid_after_cancel_review { color: #8F5A0E !important; }
 .admin-order__body { display: grid; grid-template-columns: 1fr 1fr 1.2fr; margin-bottom: var(--space-md); background: var(--color-cream-dark); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
 .admin-order__section { min-width: 0; padding: var(--space-md); }
 .admin-order__section + .admin-order__section { border-left: 1px solid var(--color-border); }
@@ -81,7 +81,7 @@
 .admin-attempt-state { display: flex; align-items: flex-end; flex-direction: column; gap: 2px; text-align: right; }
 .admin-attempt-state em { color: var(--color-text-muted); font-style: normal; text-transform: capitalize; }
 .admin-attempts time { grid-column: 1 / -1; color: var(--color-text-muted); }
-.admin-refund { margin-top: var(--space-md); color: #842d25; font-size: var(--size-xs); text-decoration: underline; text-underline-offset: 3px; }
+.admin-refund { margin-top: var(--space-md); color: #8F1D24; font-size: var(--size-xs); text-decoration: underline; text-underline-offset: 3px; }
 .admin-refund:disabled,
 .admin-danger:disabled { opacity: .55; cursor: wait; }
 .admin-pagination { display: flex; justify-content: center; align-items: center; gap: var(--space-md); padding-top: var(--space-md); font-size: var(--size-xs); }
@@ -145,7 +145,7 @@
 .admin-collection__settings > summary span { display: inline-flex; align-items: center; gap: 8px; font-size: var(--size-xs); letter-spacing: .08em; text-transform: uppercase; }
 .admin-editor { padding: var(--space-md); border-top: 1px solid var(--color-border); background: var(--color-cream-dark); }
 .admin-editor__actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
-.admin-danger { display: inline-flex; align-items: center; gap: 6px; color: #842d25; font-size: var(--size-xs); text-decoration: underline; text-underline-offset: 3px; }
+.admin-danger { display: inline-flex; align-items: center; gap: 6px; color: #8F1D24; font-size: var(--size-xs); text-decoration: underline; text-underline-offset: 3px; }
 .admin-check-row { display: flex; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-md); }
 .admin-check { display: flex; align-items: center; gap: 8px; min-height: 48px; font-size: var(--size-xs); color: var(--color-brown-mid); }
 .admin-check input { accent-color: var(--color-terracotta); }
@@ -339,7 +339,7 @@ details[open] > summary .admin-toggle--chevron::before {
 /* ── Buttons ── */
 .admin-pagination button:not(:disabled):hover { color: var(--color-terracotta); }
 .admin-danger:not(:disabled):hover,
-.admin-refund:not(:disabled):hover { color: #a83a30; }
+.admin-refund:not(:disabled):hover { color: #B83243; }
 .admin-check { transition: color .18s ease; }
 .admin-check:hover { color: var(--color-brown-deep); }
 .admin-catalog__actions .btn { transition: transform .18s ease; }
@@ -392,7 +392,7 @@ details[open] > summary .admin-toggle--chevron::before {
 .admin-carousel__actions button:hover:not(:disabled) { background: var(--color-brown-deep); color: var(--color-cream); }
 .admin-carousel__actions button:disabled { opacity: .25; cursor: default; }
 .admin-carousel__actions button:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: -2px; }
-.admin-carousel__remove:hover:not(:disabled) { background: #842d25 !important; }
+.admin-carousel__remove:hover:not(:disabled) { background: #8F1D24 !important; }
 .admin-carousel__empty { padding: var(--space-md); font-size: var(--size-xs); color: var(--color-text-muted); }
 .admin-carousel__reset { margin-top: var(--space-sm); }
 

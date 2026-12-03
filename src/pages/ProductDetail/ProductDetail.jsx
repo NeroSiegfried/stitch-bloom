@@ -84,7 +84,7 @@ export default function ProductDetail() {
     ? (product.colorVariants[activeVariant]?.images?.length
         ? product.colorVariants[activeVariant].images
         : product.images)
-    : (product.images?.length ? product.images : [assetUrl('/images/placeholder.jpg')]);
+    : (product.images?.length ? product.images : [assetUrl('/images/products/placeholder.svg')]);
 
   // Focal points for the displayed image set
   const displayFocalPoints = hasVariants
@@ -137,14 +137,15 @@ export default function ProductDetail() {
             />
           </div>
           {displayImages.length > 1 && (
-            <div className="pd-gallery__thumbs" role="list" aria-label="Product images">
+            <div className="pd-gallery__thumbs" aria-label="Product images">
               {displayImages.map((src, i) => (
                 <button
                   key={i}
+                  type="button"
                   className={`pd-gallery__thumb${i === activeImage ? ' pd-gallery__thumb--active' : ''}`}
                   onClick={() => setActiveImage(i)}
                   aria-label={`View image ${i + 1}`}
-                  role="listitem"
+                  aria-pressed={i === activeImage}
                 >
                   <img src={src} alt=""
                     style={{ objectPosition: displayFocalPoints[i] ?? 'center' }}

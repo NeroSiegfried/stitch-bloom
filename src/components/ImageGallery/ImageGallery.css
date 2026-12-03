@@ -53,7 +53,7 @@
   width: var(--arrow-square-size);
   height: var(--arrow-square-size);
   border-radius: 0;
-  background-color: rgba(247, 242, 234, 0.9);
+  background-color: rgba(252, 243, 223, 0.92);
   border: 1px solid var(--color-border);
   display: flex;
   align-items: center;

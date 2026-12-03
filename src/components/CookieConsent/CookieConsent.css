@@ -9,8 +9,8 @@
   left: max(var(--space-edge), calc(50% - var(--max-width) / 2));
   right: max(var(--space-edge), calc(50% - var(--max-width) / 2));
   z-index: 200;
-  background: rgb(244, 241, 235);
-  border: 1px solid rgb(93, 64, 55);
+  background: var(--color-cream);
+  border: 1px solid var(--color-berry-deep);
   animation: cookie-slide-up 0.38s cubic-bezier(0.25, 0, 0, 1) both;
 }
 
@@ -85,7 +85,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  border: 1px solid rgb(93, 64, 55);
+  border: 1px solid var(--color-berry-deep);
   transition: background-color 0.2s ease, color 0.2s ease;
   white-space: nowrap;
 }
@@ -124,5 +124,11 @@
 
   .cookie-consent__btn {
     flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-consent {
+    animation: none;
   }
 }

@@ -132,7 +132,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1px solid rgba(93, 64, 55, 0.45);
+  border: 1px solid rgba(110, 26, 38, 0.45);
   background: transparent;
   cursor: pointer;
   padding: 0;
@@ -151,8 +151,8 @@
 }
 
 .home-feature .dc__nav-btn {
-  border-color: rgba(247, 242, 235, 0.7);
-  background-color: rgba(44, 26, 14, 0.22);
+  border-color: rgba(252, 243, 223, 0.7);
+  background-color: rgba(74, 16, 25, 0.24);
   color: var(--color-cream);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -163,7 +163,7 @@
   border-color: var(--color-cream);
 }
 .home-feature .dc__dot {
-  border-color: rgba(247, 242, 235, 0.55);
+  border-color: rgba(252, 243, 223, 0.55);
 }
 .home-feature .dc__dot--active {
   background: var(--color-cream);

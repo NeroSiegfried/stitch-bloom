@@ -7,6 +7,7 @@ const STORAGE_KEY = 'sb_newsletter_email';
 
 export default function Newsletter() {
   const [email, setEmail] = useState('');
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const location = useLocation();
@@ -16,11 +17,17 @@ export default function Newsletter() {
   useEffect(() => {
     setSubmitted(false);
     setEmail('');
+    setError('');
   }, [location.pathname]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    const trimmedEmail = email.trim();
+    if (!/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    setError('');
     setLoading(true);
 
     try {
@@ -33,8 +40,8 @@ export default function Newsletter() {
             access_key: key,
             subject: 'New newsletter subscriber — The Stitch Bloom',
             from_name: 'The Stitch Bloom Website',
-            email,
-            message: `New newsletter subscriber: ${email}`,
+            email: trimmedEmail,
+            message: `New newsletter subscriber: ${trimmedEmail}`,
           }),
         });
       }
@@ -42,7 +49,7 @@ export default function Newsletter() {
       /* fail silently — form shows success regardless so the user isn't confused */
     }
 
-    try { localStorage.setItem(STORAGE_KEY, email); } catch { /* private mode */ }
+    try { localStorage.setItem(STORAGE_KEY, trimmedEmail); } catch { /* private mode */ }
 
     setLoading(false);
     setSubmitted(true);
@@ -64,21 +71,27 @@ export default function Newsletter() {
               Thank you for subscribing ✦
             </p>
           ) : (
-            <form className="newsletter__form" onSubmit={handleSubmit} noValidate>
-              <input
-                className="newsletter__input"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email address"
-                aria-label="Email address"
-                required
-                disabled={loading}
-              />
-              <button type="submit" className="newsletter__submit" disabled={loading}>
-                {loading ? 'Subscribing…' : 'Submit'}
-              </button>
-            </form>
+            <div className="newsletter__form-wrap">
+              <form className="newsletter__form" onSubmit={handleSubmit} noValidate>
+                <input
+                  className="newsletter__input"
+                  type="email"
+                  value={email}
+                  onChange={(e) => { setEmail(e.target.value); setError(''); }}
+                  placeholder="Your email address"
+                  aria-label="Email address"
+                  autoComplete="email"
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? 'newsletter-error' : undefined}
+                  required
+                  disabled={loading}
+                />
+                <button type="submit" className="newsletter__submit" disabled={loading}>
+                  {loading ? 'Subscribing…' : 'Submit'}
+                </button>
+              </form>
+              {error && <p id="newsletter-error" className="newsletter__error" role="alert">{error}</p>}
+            </div>
           )}
         </div>
       </div>

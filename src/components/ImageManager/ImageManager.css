@@ -46,7 +46,7 @@
 .image-list__actions button:hover:not(:disabled) { background: var(--color-brown-deep); color: var(--color-cream); }
 .image-list__actions button:disabled { opacity: .25; cursor: default; }
 .image-list__actions button:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: -2px; }
-.image-list__remove:hover:not(:disabled) { background: #842d25 !important; }
+.image-list__remove:hover:not(:disabled) { background: #8F1D24 !important; }
 .image-manager__empty { display: flex; align-items: center; gap: 7px; font-size: var(--size-xs); color: var(--color-text-muted); }
 
 /* A built-in theme image: framable and replaceable, but not removable — there

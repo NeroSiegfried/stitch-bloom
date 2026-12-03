@@ -37,6 +37,7 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const searchInputRef = useRef(null);
+  const menuBtnRef = useRef(null);
   const location = useLocation();
   const { count, setIsOpen: openCart } = useCart();
   const { products: allProducts, siteAssets } = useCatalog();
@@ -59,10 +60,17 @@ export default function Navbar() {
   }, [searchOpen]);
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') setSearchOpen(false); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setSearchOpen(false);
+      if (isMenuOpen) {
+        setIsMenuOpen(false);
+        menuBtnRef.current?.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : '';
@@ -84,6 +92,7 @@ export default function Navbar() {
         <div className="navbar__inner">
 
         <button
+          ref={menuBtnRef}
           className={`navbar__cell navbar__menu-cell${isMenuOpen ? ' navbar__menu-cell--open' : ''}`}
           onClick={() => { setIsMenuOpen(p => !p); setSearchOpen(false); }}
           aria-expanded={isMenuOpen}
@@ -137,8 +146,10 @@ export default function Navbar() {
       <div
         className={`navbar__panel${isMenuOpen ? ' navbar__panel--open' : ''}`}
         role="dialog"
+        aria-modal="true"
         aria-label="Navigation menu"
         aria-hidden={!isMenuOpen}
+        inert={!isMenuOpen}
       >
         <div className="navbar__panel-inner">
 
@@ -245,6 +256,7 @@ export default function Navbar() {
       <div
         className={`navbar__search-overlay${searchOpen ? ' navbar__search-overlay--open' : ''}`}
         aria-hidden={!searchOpen}
+        inert={!searchOpen}
       >
         <div className="navbar__search-inner container">
           <div className="navbar__search-input-wrap">

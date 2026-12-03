@@ -1,7 +1,7 @@
 /* ──────────────────────────────────────────
    NAVBAR — floating 4-cell bar with 16px margin from all edges
    Scraped from mossandstonetemplate.framer.website
-   border: 1px solid rgb(93,64,55)  |  bg: rgb(244,241,235)
+   border: 1px solid var(--color-berry-deep) | bg: var(--color-cream)
 ────────────────────────────────────────── */
 
 .navbar {
@@ -12,8 +12,8 @@
   z-index: 100;
   display: flex;
   height: 50px;
-  background: rgb(244, 241, 235);
-  border: 1px solid rgb(93, 64, 55);
+  background: var(--color-cream);
+  border: 1px solid var(--color-berry-deep);
 }
 
 /* Max-width inner wrapper — cells live here */
@@ -37,7 +37,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  color: rgb(93, 64, 55);
+  color: var(--color-berry-deep);
   font-size: 12px;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -68,7 +68,7 @@
 .navbar__logo-cell {
   flex: 1;
   min-width: 0;
-  border-left: 1px solid rgb(93, 64, 55);
+  border-left: 1px solid var(--color-berry-deep);
   text-decoration: none;
 }
 
@@ -90,7 +90,7 @@
 .navbar__logo-the {
   font-family: 'Silver South Script', cursive;
   font-size: 26px; /* Adjust if needed */
-  color: #C4021D;
+  color: var(--color-raspberry);
   transform: translateY(2px);
 }
 
@@ -98,13 +98,13 @@
   font-family: 'Boiling Bold', sans-serif;
   font-size: 20px; /* Adjust if needed */
   letter-spacing: -0.06em;
-  color: #C4021D;
+  color: var(--color-raspberry);
   
 }
 
 /* ── Cell 3: Search ── */
 .navbar__search-cell {
-  border-left: 1px solid rgb(93, 64, 55);
+  border-left: 1px solid var(--color-berry-deep);
   cursor: pointer;
 }
 
@@ -120,7 +120,7 @@
 /* ── Cell 4: Cart ── */
 .navbar__cart-cell {
   position: relative;
-  border-left: 1px solid rgb(93, 64, 55);
+  border-left: 1px solid var(--color-berry-deep);
   /* no border-right — navbar outer border serves as right edge */
   font-family: inherit;
 }
@@ -143,8 +143,8 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: rgb(93, 64, 55);
-  color: rgb(244, 241, 235);
+  background: var(--color-berry-deep);
+  color: var(--color-cream);
   font-size: 10px;
   display: flex;
   align-items: center;
@@ -161,10 +161,10 @@
   left: max(var(--space-edge), calc(50% - var(--max-width) / 2 + var(--container-pad)));
   right: max(var(--space-edge), calc(50% - var(--max-width) / 2 + var(--container-pad)));
   z-index: 99;
-  background: rgb(244, 241, 235);
-  border-left: 1px solid rgb(93, 64, 55);
-  border-right: 1px solid rgb(93, 64, 55);
-  border-bottom: 1px solid rgb(93, 64, 55);
+  background: var(--color-cream);
+  border-left: 1px solid var(--color-berry-deep);
+  border-right: 1px solid var(--color-berry-deep);
+  border-bottom: 1px solid var(--color-berry-deep);
   transform: translateY(-6px);
   opacity: 0;
   pointer-events: none;
@@ -202,7 +202,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   
-  color: rgba(93, 64, 55, 0.5);
+  color: var(--color-text-muted);
 }
 .navbar__panel-links {
   list-style: none;
@@ -219,7 +219,7 @@
   display: inline-flex;
   flex-direction: column;
   font-size: 14px;
-  color: rgb(93, 64, 55);
+  color: var(--color-berry-deep);
   text-decoration: none;
   padding-block: 3px;
   letter-spacing: -0.01em;
@@ -235,7 +235,7 @@
 .navbar__panel-underline {
   display: block;
   height: 1px;
-  background: rgb(93, 64, 55);
+  background: var(--color-berry-deep);
   transform: translateX(-101%);
   transition: transform 0.3s ease;
 }
@@ -251,7 +251,7 @@
   position: fixed;
   inset: 0;
   z-index: 98;
-  background: rgba(93, 64, 55, 0.35);
+  background: rgba(74, 16, 25, 0.38);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -274,7 +274,7 @@
   right: max(var(--space-edge), calc(50% - var(--max-width) / 2 + var(--container-pad)));
   z-index: 100;
   background: var(--color-cream);
-  border: 1px solid rgb(93, 64, 55);
+  border: 1px solid var(--color-berry-deep);
   border-top: none;  /* visually connects to the navbar bottom edge */
   transform: translateY(-100%);
   opacity: 0;
@@ -465,4 +465,13 @@
   text-align: left;
   cursor: pointer;
   font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar__panel,
+  .navbar__search-overlay,
+  .navbar__backdrop,
+  .navbar__panel-underline {
+    transition: none;
+  }
 }

@@ -284,8 +284,15 @@
   justify-content: center;
 }
 
-.pd-info__add-btn--added .btn-split__label {
-  color: var(--color-sage);
+.pd-info__add-btn--added .btn-split__label,
+.pd-info__add-btn--added .btn-split__icon {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: var(--color-white);
+}
+
+.pd-info__add-btn--added .btn-split__icon {
+  border-left-color: rgba(255, 255, 255, 0.35);
 }
 
 .pd-info__meta {

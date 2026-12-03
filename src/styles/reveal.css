@@ -21,3 +21,11 @@
 .reveal-stagger > *:nth-child(3) { transition-delay: 180ms; }
 .reveal-stagger > *:nth-child(4) { transition-delay: 270ms; }
 .reveal-stagger > *:nth-child(5) { transition-delay: 360ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

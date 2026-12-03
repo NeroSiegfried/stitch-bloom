@@ -28,6 +28,7 @@ const ENQUIRY_TOPICS = [
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
   usePageMeta({
     title: 'Contact Us',
@@ -44,14 +45,30 @@ export default function Contact() {
   });
 
   const handleChange = (e) => {
+    setError('');
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`[${formData.topic || 'Enquiry'}] from ${formData.name}`);
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const topic = formData.topic.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !topic || !message) {
+      setError('Please fill in your name, email address, topic, and message.');
+      return;
+    }
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    setError('');
+    const subject = encodeURIComponent(`[${topic || 'Enquiry'}] from ${name}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\n\n${formData.message}`
+      `Name: ${name}\nEmail: ${email}\nPhone: ${formData.phone.trim()}\n\n${message}`
     );
     window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
     setSubmitted(true);
@@ -101,6 +118,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your full name"
+                      autoComplete="name"
                       required
                     />
                   </div>
@@ -114,6 +132,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="your@email.com"
+                      autoComplete="email"
                       required
                     />
                   </div>
@@ -130,6 +149,7 @@ export default function Contact() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+234 ..."
+                      autoComplete="tel"
                     />
                   </div>
                   <div className="contact-form__field">
@@ -163,6 +183,8 @@ export default function Contact() {
                     required
                   />
                 </div>
+
+                {error && <p className="contact-form__error" role="alert">{error}</p>}
 
                 <button type="submit" className="btn-split btn-split--primary contact-form__submit">
                   <span className="btn-split__label">Send Message</span>
